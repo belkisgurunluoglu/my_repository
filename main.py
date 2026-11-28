@@ -171,7 +171,7 @@ while run:  #as long as the run variable is true, the code will keep executing i
     #enemy'nin takip edeceği yolu artık ekrana çizmemiz gerekmediği için sildim :pp
 
     #artık bütün düşmanları hareket ettirecek method ile hareketi sağlayabiliriz ^_^
-    enemy_group.update()
+    enemy_group.update(world)
     turret_group.update(enemy_group)
     for turret in turret_group: #yenilenmiş turret çizme komutu (bunu silmeyin range çalışmıyor NEDEN ÇALIŞMIYOR BİLMİYORUM SİLMEYİN İŞTE (╥﹏╥))
         turret.draw(screen)
