@@ -17,12 +17,13 @@ class Enemy(pg.sprite.Sprite): #burada enemy class'ımızı tanımlıyoruz, ayr�
         self.rect = self.image.get_rect()
         self.rect.center = self.pos 
 
-    def move(self): #burada enemy'nin hareket etmesini sağlayan method var, x ekseninde tick başına 1 piksel ilerliyor bu sayede #ARTIK YOK DFJKGNLSKDJFNLSD
+    def move(self, world): #burada enemy'nin hareket etmesini sağlayan method var, x ekseninde tick başına 1 piksel ilerliyor bu sayede #ARTIK YOK DFJKGNLSKDJFNLSD
         if self.target_waypoint < len(self.waypoints): #yolum bitmedi normal devam ediyorsam
             self.target = Vector2(self.waypoints[self.target_waypoint])  
             self.movement = self.target - self.pos 
         else: #eğer yolun sonuna geldiysek
             self.kill() #sprite'ı silmeye yarayan bir method bu. yolun sonuna gelince artık oyunun kendisi error verip kapanmıyor, enemy yok oluyor sadece.
+            world.health -= 1
         dist = self.movement.length() #valueerror veriyordu başta, onu engelleyecek bir şeyler yaptık.
         #check if remaining distance is greater than enemy speed
         if dist >= self.speed: #bu normalde olması gereken koşulumuz. dolayısıyla normal hareketimizi bunun içine attık.
