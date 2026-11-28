@@ -22,6 +22,7 @@ screen = pg.display.set_mode((300+960,960)) #butonları ekleyebilmek için oyun 
 pg.display.set_caption("Tower Defense")
 
 #game mi variables
+last_enemy_spawn = pg.time.get_ticks()
 placing_turrets = False #o esnada turret konumlandırıyor olup olmadığımıza bakan variable.
 selected_turret = None
 
@@ -121,6 +122,7 @@ while run:  #as long as the run variable is true, the code will keep executing i
     
     #burada arkaplan rengi ekledim, bir de bu olmazsa karakter hareket ettikçe eski halleri ekranı kaplıyor >~<
     screen.fill("goldenrod4")
+    
 
     #draw level
     world.draw(screen)
@@ -157,6 +159,15 @@ while run:  #as long as the run variable is true, the code will keep executing i
     turret_group.update(enemy_group)
     for turret in turret_group: #yenilenmiş turret çizme komutu (bunu silmeyin range çalışmıyor NEDEN ÇALIŞMIYOR BİLMİYORUM SİLMEYİN İŞTE (╥﹏╥))
         turret.draw(screen)
+
+    #düşmanları spwanlama vakti 
+    if pg.time.get_ticks() - last_enemy_spawn > 400
+     if world spawned_enemies < len(world.enemy_list):
+        enemy_type = world_enemy_list[world_spawned_enemies]
+        enemy = Enemy(enemy_type, world.waypoints, enemy_images)
+        enemy_group.add(enemy)
+        world.spawned_enemies += 1
+        last_enemy_spwan = pg.time.get.ticks()
 
     if selected_turret:
         selected_turret.selected = True
