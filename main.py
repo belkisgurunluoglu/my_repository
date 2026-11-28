@@ -5,7 +5,7 @@ from enemies import Enemy
 from world import World
 from button import Button
 import os
-
+#deneme bir ki
 
 os.chdir(os.path.dirname(os.path.abspath(__file__)))
 
@@ -22,12 +22,19 @@ screen = pg.display.set_mode((300+960,960)) #butonları ekleyebilmek için oyun 
 pg.display.set_caption("Tower Defense")
 
 #game mi variables
+last_enemy_spawn = pg.time.get_ticks()
 placing_turrets = False #o esnada turret konumlandırıyor olup olmadığımıza bakan variable.
 selected_turret = None
 
 
 #load images
 map_image =   pg.image.load("levels/level_map.png").convert_alpha() 
+enemy_images = {
+    "weak" : pg.image.load('assets/enemies/enemy_1.png').convert_alpha()
+    "medium" : pg.image.load('assets/enemies/enemy_2.png').convert_alpha()
+    "strong" : pg.image.load('assets/enemies/enemy_3.png').convert_alpha()
+    "elite" : pg.image.load('assets/enemies/enemy_4.png').convert_alpha()}
+
 enemy_image = pg.image.load('assets/enemies/enemy_1.png').convert_alpha() #bunun amacı enemy oluşturduğumuz zaman ekrana vereceğimiz image'ı koda tanıtmak
 
 #şimdi farklı seviyelerdeki turretların farklı gözükmesini sağlayacağız
@@ -58,6 +65,17 @@ with open("levels/level.tmj") as file:
 #create world ^-^
 world = World(world_data , map_image)
 world.process_data()
+world.process_enemies
+
+#ekranda yazıyı göstermek için font yükleyeceğiz 
+text_font = pg.font.SysFont("Consolas" , 24, bold = True)
+large_font = pg.font.SysFont("Consolas" , 36)
+
+#ekranda yazının çıkması için bir fonksiyon tanımlıycaz 
+#Text'i gösterebilmek adına da image haline getiriyoruz 
+def_text(text, font, text_col, x, y):
+ img = font.render(text, True, text_col)
+ screen.blit(img, (x,y))
 
 #esasında bu fonksiyon ile oyunumuzun tile game olmasını sağlıyoruz
 #Turret class'ının özelliklerini de kullanarak turret'ların istediğimiz her yere değil her 64 pixele bir koyulmasını sağlıyoruz
@@ -75,6 +93,8 @@ def create_turret(mouse_pos):
         if space_is_free == True: #artık turret için koyduğumuz resim argümanı turret spritesheet listesinin kendisi olmalı
             new_turret = Turret(turret_spritesheets, mouse_tile_x, mouse_tile_y) #burada new_turret dedim çok fazla turret'lı değişken vardı çünkü
             turret_group.add(new_turret)
+            #turret ücretinden düşücez,bu şekilde turret aldıkça 650'den 200'şer düşecek 
+            world.money -= 200
 
 def select_turret(mouse_pos): #şimdi bu function ile bir turret'a tıklayınca menzilini gösteriyor artık
     mouse_tile_x = mouse_pos[0] // 64
@@ -100,7 +120,8 @@ upgrade_button = Button(960+30, 240, upgrade_turret_image, True) #saat sabahın 
 
 
 #şimdi artık enemy'lerimizin oluşturduğumuz waypoint'leri takip etmelerini sağlamamız lazım.
-enemy = Enemy(world.waypoints, enemy_image) #manuel olarak yazdığımız koordinatı waypoint'le değiştiriyoruz bunun için.
+enemy_type = "weak"
+enemy = Enemy(enemy_type, world.waypoints, enemy_images) #manuel olarak yazdığımız koordinatı waypoint'le değiştiriyoruz bunun için.
 enemy_group.add(enemy)
 
 print(enemy)
@@ -113,6 +134,7 @@ while run:  #as long as the run variable is true, the code will keep executing i
     
     #burada arkaplan rengi ekledim, bir de bu olmazsa karakter hareket ettikçe eski halleri ekranı kaplıyor >~<
     screen.fill("goldenrod4")
+    
 
     #draw level
     world.draw(screen)
@@ -126,6 +148,8 @@ while run:  #as long as the run variable is true, the code will keep executing i
         placing_turrets = True #artık printlemiyoruz turret yerleştirme değişkenini true yapıyoruz.
     #if placing turrets, then show cancel button as well. cancel yalnızca turret placelemeye çalışırken belirmesi gereken bir buton.
     if placing_turrets == True:
+        #turret için yererli para var mı diye kontrol edicez 
+        if world.money >= 200:
         #cursor'da turret gözüksün diye bu
         cursor_rect = cursor_turret.get_rect()
         cursor_pos = pg.mouse.get_pos()
@@ -139,16 +163,30 @@ while run:  #as long as the run variable is true, the code will keep executing i
     if selected_turret:
         #if selected turret can be upgraded then show the upgrade button
         if selected_turret.upgrade_level < 4:
-            if upgrade_button.draw(screen): #bir input alabilmek için if bloğu koyuyoruz ig-
+            if upgrade_button.draw(screen):#bir input alabilmek için if bloğu koyuyoruz ig-
+                if world.money >= 100:
                 selected_turret.upgrade()
+                world.money -= 100
 
     #enemy'nin takip edeceği yolu artık ekrana çizmemiz gerekmediği için sildim :pp
 
     #artık bütün düşmanları hareket ettirecek method ile hareketi sağlayabiliriz ^_^
-    enemy_group.update()
+    enemy_group.update(world)
     turret_group.update(enemy_group)
     for turret in turret_group: #yenilenmiş turret çizme komutu (bunu silmeyin range çalışmıyor NEDEN ÇALIŞMIYOR BİLMİYORUM SİLMEYİN İŞTE (╥﹏╥))
         turret.draw(screen)
+
+    draw_text(str(world.health), text_font, "goldenrod4", 0, 0)
+    draw_text(str(world.money), text_font, "goldenrod4", 0, 30)
+
+    #düşmanları spawnlama vakti 
+    if pg.time.get_ticks() - last_enemy_spawn > 400
+     if world spawned_enemies < len(world.enemy_list):
+        enemy_type = world_enemy_list[world_spawned_enemies]
+        enemy = Enemy(enemy_type, world.waypoints, enemy_images)
+        enemy_group.add(enemy)
+        world.spawned_enemies += 1
+        last_enemy_spwan = pg.time.get.ticks()
 
     if selected_turret:
         selected_turret.selected = True
