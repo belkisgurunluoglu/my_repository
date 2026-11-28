@@ -71,6 +71,9 @@ class Turret(pg.sprite.Sprite):
             if dist <= self.range:
                 self.target = enemy
                 self.angle = math.degrees(math.atan2(-y_dist, x_dist)) #math komutlarının iğrençlik ya, ama artık her ateş ettiğinde nişan alıp ateş ediyor
+                #düşmana zarar 
+                self.target.health -= 5
+                break 
 
 
     def play_animation(self):
