@@ -35,7 +35,7 @@ class Enemy(pg.sprite.Sprite): #burada enemy class'ımızı tanımlıyoruz, ayr�
             self.target_waypoint += 1 #çizgi sonuna gelmiş enemy'mizin targetini diğer waypoint yapıyoruz.
         #artık enemy ekranın bir ucundan diğerine gitmeyeceği için x += 1 kısmını sildik. sorry Egemen :D 
     def update(self, world): #burada update diye bir method ekledim, hareket methodunu çağırmak için kullanılıyor
-        self.move()
+        self.move(world)
         self.rotate() #artık update'i çağırdığımızda rotate'i de çağırmış olacağız.
         self.check_alive(world) #hayatta olup olmadığımızı kontrol etmiş olacağız.
     def rotate(self):
