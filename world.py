@@ -5,6 +5,8 @@ from enemy_data import ENEMY_SPAWN_DATA
 class World():
   def __init__(self, data, map_image):
     self.level = 1
+    self.health = 100
+    self.money = 650
     self.map_tiles = []
     self.waypoints = []
     self.level_data = data
