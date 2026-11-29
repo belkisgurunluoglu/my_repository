@@ -201,12 +201,16 @@ while run:  #as long as the run variable is true, the code will keep executing i
 
         #check if the wave is finished
         if world.check_level_complete() == True:
-            world.money += 100
-            world.level += 1
-            level_started = False
-            last_enemy_spawn = pg.time.get_ticks()
-            world.reset_level()
-            world.process_enemies()
+            if world.level == 15:
+                game_outcome = 1
+                game_over = True
+            else:
+                world.money += 100
+                world.level += 1
+                level_started = False
+                last_enemy_spawn = pg.time.get_ticks()
+                world.reset_level()
+                world.process_enemies()
         
         if turret_button.draw(screen): #hallettim sorun yok.
             placing_turrets = True #artık printlemiyoruz turret yerleştirme değişkenini true yapıyoruz.
