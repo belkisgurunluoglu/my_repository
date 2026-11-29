@@ -163,7 +163,7 @@ while run:  #as long as the run variable is true, the code will keep executing i
             game_over = True
             game_outcome = -1 #loss # I II II I_
         #check if player has won
-        if world.level > 1:
+        if world.level > 15:
             game_over = True
             game_outcome = 1 #win
 
